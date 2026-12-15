@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import emblem from "@/assets/solvix-emblem.webp.asset.json";
+import emblem from "@/assets/solvix-logo.jpg";
 import { company, navLinks } from "@/lib/site-content";
 
 export function Header() {
@@ -17,7 +17,7 @@ export function Header() {
           onClick={() => setOpen(false)}
         >
           <img
-            src={emblem.url}
+            src={logo}
             alt=""
             width={298}
             height={183}
