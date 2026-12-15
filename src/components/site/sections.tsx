@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Info, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import logo from "@/assets/solvix-logo.webp.asset.json";
+import logo from "@/assets/solvix-logo.jpg";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
