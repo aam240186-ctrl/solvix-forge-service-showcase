@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <img
-            src={logo.url}
+            src={logo}
             alt={`${company.fullName} logo`}
             width={784}
             height={640}
