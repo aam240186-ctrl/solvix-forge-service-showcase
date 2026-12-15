@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/solvix-logo.webp.asset.json";
+import logo from "@/assets/solvix-logo.jpg";
 import { company, contact, navLinks, services, socials } from "@/lib/site-content";
 
 export function Footer() {
