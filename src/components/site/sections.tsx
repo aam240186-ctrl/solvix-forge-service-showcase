@@ -21,7 +21,7 @@ export function Hero() {
       <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pb-20 pt-8 sm:px-8 lg:min-h-[min(calc(100vh-5rem),46rem)] lg:grid-cols-2 lg:gap-10 lg:py-16">
         <div className="relative order-1 mx-auto w-full max-w-sm animate-rise lg:order-2 lg:max-w-xl">
           <img
-            src={logo.url}
+            src={logo}
             alt={`${company.fullName} logo`}
             width={784}
             height={640}
