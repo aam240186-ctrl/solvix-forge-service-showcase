@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import emblem from "@/assets/solvix-logo.jpg";
+import logo from "@/assets/solvix-logo.jpg";
 import { company, navLinks } from "@/lib/site-content";
 
 export function Header() {
