@@ -65,8 +65,8 @@ export const navLinks = [
 
 export const about = {
   intro: [
-    "SOLVIX FORGE SOLUTIONS is a forward-thinking company focused on delivering innovative, reliable, and professional solutions.",
-    "We combine modern technology with a disciplined, engineering-minded approach to help businesses solve technical challenges and move forward with confidence.",
+        "SOLVIX FORGE SOLUTIONS provides technical solutions that help businesses grow.",
+    "From creating websites to ongoing support, we work with business owners to turn their needs into practical results. Supported by Aira Group of Technology.",
   ],
   pillars: [
     {
