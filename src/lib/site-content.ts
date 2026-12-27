@@ -43,7 +43,7 @@ export const contact = {
     email: "aam240186@gmail.com",
   phone: "+91 95671 59349",
   address: "Randamkutti, Kollam, Kerala, India",
-  isPlaceholder: false,
+  isPlaceholder: false,};
 export const socials: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "LinkedIn", href: "#", icon: Linkedin },
   { label: "Instagram", href: "#", icon: Instagram },
