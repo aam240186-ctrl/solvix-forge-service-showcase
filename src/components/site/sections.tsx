@@ -94,45 +94,46 @@ export function About({ asPage }: PageProp) {
   );
 }
 
+const serviceDetails: Record<string, { brand: string; tagline: string; items: string[] }> = {
+  "Website Development": {
+    brand: "SOLVIX WebForge",
+    tagline: "Your business, shaped for the web.",
+    items: ["Business websites", "Mobile-friendly design", "Contact forms"],
+  },
+  "Technical Solutions": {
+    brand: "SOLVIX CoreForge",
+    tagline: "The right solution for the real problem.",
+    items: ["Requirement analysis", "Solution planning", "Setup and configuration"],
+  },
+  "Business Growth Support": {
+    brand: "SOLVIX GrowthForge",
+    tagline: "Technology that moves you forward.",
+    items: ["Online presence", "Digital tools guidance", "Process improvement"],
+  },
+  "Technical Support": {
+    brand: "SOLVIX CareForge",
+    tagline: "We stay with you after launch.",
+    items: ["Troubleshooting", "Website updates", "Maintenance"],
+  },
+};
+
+const forgeSteps = [
+  { title: "Spark", text: "We listen to your idea." },
+  { title: "Blueprint", text: "We plan the work." },
+  { title: "Forge", text: "We build it." },
+  { title: "Launch", text: "We deliver and support." },
+];
+
 export function Services({ asPage }: PageProp) {
+  const [open, setOpen] = useState<string | null>(null);
+  const detail = open ? serviceDetails[open] : undefined;
+
   return (
     <Section id="services">
       <Glow color="orange" className="-left-40 top-20 size-96" />
       <SectionHeading
         eyebrow="Our Services"
-        title="Technical Solutions"
-        lead="Professional technical services shaped around what your business needs."
-        asPage={asPage ?? false}
-      />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((s, i) => (
-          <Reveal key={s.title} delay={i * 80}>
-            <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-1.5 hover:border-orange/50 hover:glow-orange">
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100"
-              />
-              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-orange/10 text-orange">
-                <s.icon className="size-6" />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold uppercase text-foreground">{s.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {s.description}
-              </p>
-              <Link
-                to="/contact"
-                aria-label={`Learn more about ${s.title}`}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition-all hover:gap-3"
-              >
-                Learn More <ArrowUpRight className="size-4" />
-              </Link>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
+        title="Technical Solution
 
 export function WhyChoose({ asPage }: PageProp) {
   return (
