@@ -35,10 +35,10 @@ export const company = {
     "Empowering businesses with innovative solutions, modern technology, and reliable expertise.",
   description:
     "A forward-thinking company focused on delivering innovative, reliable, and professional technical solutions.",
-  copyright: "© 2026 SOLVIX FORGE SOLUTIONS. All Rights Reserved.",
+  copyright: `© ${new Date().getFullYear()} SOLVIX FORGE SOLUTIONS. All Rights Reserved.`,
 };
 
-/** Placeholders: replace with the real details. */
+/** Placeholders: replace with the real details, then set isPlaceholder to false to enable the form. */
 export const contact = {
   email: "your-email@yourcompany.com",
   phone: "+00 000 000 0000",
@@ -52,6 +52,9 @@ export const socials: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Facebook", href: "#", icon: Facebook },
   { label: "X (Twitter)", href: "#", icon: Twitter },
 ];
+
+/** Only links with a real URL are shown. */
+export const activeSocials = socials.filter((s) => s.href !== "#");
 
 export const navLinks = [
   { label: "Home", to: "/" },
