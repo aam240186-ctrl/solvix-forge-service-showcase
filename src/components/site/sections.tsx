@@ -133,8 +133,69 @@ export function Services({ asPage }: PageProp) {
       <Glow color="orange" className="-left-40 top-20 size-96" />
       <SectionHeading
         eyebrow="Our Services"
-        title="Technical Solution
-
+                title="Technical Solutions"
+        lead="Professional technical services shaped around what your business needs."
+        asPage={asPage ?? false}
+      />
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s, i) => (
+          <Reveal key={s.title} delay={i * 80}>
+            <article
+              onClick={() => setOpen(s.title)}
+              className="flex h-full cursor-pointer flex-col rounded-2xl border border-border bg-card p-7 transition hover:-translate-y-1.5 hover:border-orange/50 hover:glow-orange"
+            >
+              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-orange/10 text-orange">
+                <s.icon className="size-6" />
+              </span>
+              <h3 className="mt-5 text-lg font-semibold uppercase text-foreground">{s.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {s.description}
+              </p>
+              <button type="button" className="mt-6 self-start text-sm font-semibold text-blue">
+                Explore →
+              </button>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+      {detail ? (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-5"
+          onClick={() => setOpen(null)}
+        >
+          <div
+            className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-orange/40 bg-card p-7"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" onClick={() => setOpen(null)} className="float-right text-xl">
+              ✕
+            </button>
+            <p className="text-xs uppercase tracking-[0.3em] text-orange">{open}</p>
+            <h3 className="mt-3 text-2xl font-bold uppercase text-brand">{detail.brand}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{detail.tagline}</p>
+            <ul className="mt-6 space-y-2 text-sm text-foreground">
+              {detail.items.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+            <h4 className="mt-8 text-sm font-semibold uppercase">The Forge Process</h4>
+            <ol className="mt-4 space-y-3 text-sm">
+              {forgeSteps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="font-semibold text-orange">{i + 1}. {step.title}</span>
+                  <span className="text-muted-foreground"> {step.text}</span>
+                </li>
+              ))}
+            </ol>
+            <Link to="/contact" className={`${primaryCta} mt-8 w-full`}>
+              Start with SOLVIX <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
 export function WhyChoose({ asPage }: PageProp) {
   return (
     <Section id="why-choose-us" tone="deep">
