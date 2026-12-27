@@ -5,7 +5,7 @@ import logo from "@/assets/solvix-logo.jpg";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { about, company, contact, projects, reasons, services, socials } from "@/lib/site-content";
+import { about, company, contact, projects, reasons, services, activeSocials } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
 import { Glow, Section, SectionHeading, primaryCta, secondaryCta } from "./ui";
 
@@ -253,7 +253,7 @@ export function Contact({ asPage }: PageProp) {
               ))}
             </ul>
             <ul className="mt-8 flex gap-3">
-              {socials.map((s) => (
+              {activeSocials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
