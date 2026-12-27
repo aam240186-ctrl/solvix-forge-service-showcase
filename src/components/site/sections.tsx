@@ -210,14 +210,30 @@ const fields = [
     required: false,
   },
 ] as const;
-
 export function Contact({ asPage }: PageProp) {
-  const [attempted, setAttempted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // Not connected to any sending service yet: nothing is stored or sent.
-    setAttempted(true);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.append("access_key", "c8e1b6a4-be12-428b-bdfb-d3a83786057a");
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: data,
+      });
+      const result = await res.json();
+      if (result.success) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -270,12 +286,7 @@ export function Contact({ asPage }: PageProp) {
 
         <Reveal delay={100}>
           <form onSubmit={onSubmit} className="glass rounded-2xl p-7" aria-label="Contact form">
-            <p className="mb-6 flex items-start gap-3 rounded-xl border border-orange/40 bg-orange/10 p-4 text-sm text-foreground">
-              <Info className="mt-0.5 size-4 shrink-0 text-orange" />
-              <span>
-                Demo form: it is not connected yet, so messages are not sent or saved.
-              </span>
-            </p>
+            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} />
             <div className="grid gap-5 sm:grid-cols-2">
               {fields.map((f) => (
                 <div key={f.name} className="space-y-2">
@@ -320,13 +331,21 @@ export function Contact({ asPage }: PageProp) {
                 />
               </div>
             </div>
-            <button type="submit" className={`${primaryCta} mt-7 w-full sm:w-auto`}>
-              Send Message <Send className="size-4" />
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className={`${primaryCta} mt-7 w-full sm:w-auto`}
+            >
+              {status === "sending" ? "Sending..." : "Send Message"} <Send className="size-4" />
             </button>
             <p role="status" aria-live="polite" className="mt-4 text-sm text-orange">
-              {attempted
-                ? "Your message was not sent. This form is not connected to email yet."
-                : ""}
+              {status === "sent" ? "Thank you! Your message has been sent." : ""}
+              {status === "error" ? (
+                <span className="flex items-start gap-2">
+                  <Info className="mt-0.5 size-4 shrink-0" />
+                  Sorry, your message was not sent. Please email or call us.
+                </span>
+              ) : null}
             </p>
           </form>
         </Reveal>
@@ -334,3 +353,4 @@ export function Contact({ asPage }: PageProp) {
     </Section>
   );
 }
+
