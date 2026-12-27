@@ -40,12 +40,10 @@ export const company = {
 
 /** Placeholders: replace with the real details, then set isPlaceholder to false to enable the form. */
 export const contact = {
-  email: "your-email@yourcompany.com",
-  phone: "+00 000 000 0000",
-  address: "Your office address, City, Country",
-  isPlaceholder: true,
-};
-
+    email: "aam240186@gmail.com",
+  phone: "+91 95671 59349",
+  address: "Randamkutti, Kollam, Kerala, India",
+  isPlaceholder: false,
 export const socials: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "LinkedIn", href: "#", icon: Linkedin },
   { label: "Instagram", href: "#", icon: Instagram },
