@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import logo from "@/assets/solvix-logo.jpg";
-import { company, contact, navLinks, services, socials } from "@/lib/site-content";
+import { company, contact, navLinks, services, activeSocials } from "@/lib/site-content";
 
 export function Footer() {
   return (
@@ -18,7 +18,7 @@ export function Footer() {
           />
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">{company.description}</p>
           <ul className="mt-6 flex gap-3">
-            {socials.map((s) => (
+            {activeSocials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
