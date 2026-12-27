@@ -91,27 +91,23 @@ export const about = {
 export const services: { icon: LucideIcon; title: string; description: string }[] = [
   {
     icon: Compass,
-    title: "Technical Consulting",
-    description:
-      "Clear guidance to assess your needs and define the right technical direction.",
+    title: "Website Development",
+    description: "Professional websites that present your business clearly online.",
   },
   {
     icon: Cog,
     title: "Technical Solutions",
-    description:
-      "Solutions designed and delivered around your requirements and operating environment.",
+    description: "Solutions built around the technical needs of your business.",
   },
   {
-    icon: Wrench,
-    title: "Implementation & Setup",
-    description:
-      "Careful, professional execution from planning through to hand-over.",
+    icon: TrendingUp,
+    title: "Business Growth Support",
+    description: "Practical technology support to help your business grow.",
   },
   {
     icon: LifeBuoy,
     title: "Technical Support",
-    description:
-      "Responsive assistance to keep your systems and operations running smoothly.",
+    description: "Ongoing help to keep your systems running smoothly.",
   },
 ];
 
