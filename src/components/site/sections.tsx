@@ -1,11 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Info, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Info, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import logo from "@/assets/solvix-logo.jpg";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { about, company, contact, projects, reasons, services, activeSocials } from "@/lib/site-content";
+import { about, company, contact, faqs, projects, reasons, services, activeSocials } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
 import { Glow, Section, SectionHeading, primaryCta, secondaryCta } from "./ui";
 
@@ -224,19 +230,19 @@ export function Projects({ asPage }: PageProp) {
   return (
     <Section id="projects">
       <SectionHeading
-                eyebrow="Solutions"
-                title="What We Can Do"
-                lead="Services we offer to help your business."
+        eyebrow="Featured Work"
+        title="Projects & Case Studies"
+        lead="Real digital products, AI integrations, and web platforms built for modern businesses."
         asPage={asPage ?? false}
       />
       <div className="grid gap-6 md:grid-cols-3">
         {projects.map((p, i) => (
           <Reveal key={p.title} delay={i * 90}>
-            <article className="group h-full overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-1.5 hover:border-blue/50 hover:glow-blue">
+            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-1.5 hover:border-blue/50 hover:glow-blue">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={p.image}
-                  alt=""
+                  alt={p.title}
                   width={1024}
                   height={768}
                   loading="lazy"
@@ -246,16 +252,66 @@ export function Projects({ asPage }: PageProp) {
                   {p.category}
                 </span>
               </div>
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-lg font-semibold uppercase text-foreground">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {p.description}
                 </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-border bg-background/60 px-2.5 py-0.5 text-[0.65rem] font-medium text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {p.liveUrl ? (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition hover:underline"
+                  >
+                    Try Live Demo <ArrowUpRight className="size-4" />
+                  </a>
+                ) : null}
               </div>
             </article>
           </Reveal>
         ))}
       </div>
+    </Section>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <Section id="faq" tone="deep">
+      <SectionHeading
+        eyebrow="FAQ"
+        title="Common Questions"
+        lead="Quick answers on timelines, AI integrations, and post-launch support."
+      />
+      <Reveal className="mx-auto max-w-3xl">
+        <Accordion type="single" collapsible className="space-y-3">
+          {faqs.map((item, idx) => (
+            <AccordionItem
+              key={item.question}
+              value={`faq-${idx}`}
+              className="glass rounded-2xl border border-border px-6"
+            >
+              <AccordionTrigger className="text-left text-base font-semibold text-foreground hover:no-underline">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                {item.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Reveal>
     </Section>
   );
 }
@@ -393,13 +449,27 @@ export function Contact({ asPage }: PageProp) {
                 />
               </div>
             </div>
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className={`${primaryCta} mt-7 w-full sm:w-auto`}
-            >
-              {status === "sending" ? "Sending..." : "Send Message"} <Send className="size-4" />
-            </button>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className={`${primaryCta} w-full sm:w-auto`}
+              >
+                {status === "sending" ? "Sending..." : "Send Message"} <Send className="size-4" />
+              </button>
+              {contact.whatsapp ? (
+                <a
+                  href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
+                    "Hi SOLVIX FORGE SOLUTIONS, I would like to discuss a project."
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${secondaryCta} w-full sm:w-auto`}
+                >
+                  <MessageCircle className="size-4 text-emerald-400" /> WhatsApp Quick Chat
+                </a>
+              ) : null}
+            </div>
             <p role="status" aria-live="polite" className="mt-4 text-sm text-orange">
               {status === "sent" ? "Thank you! Your message has been sent." : ""}
               {status === "error" ? (

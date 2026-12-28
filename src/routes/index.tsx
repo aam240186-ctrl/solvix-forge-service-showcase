@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   About,
   Contact,
+  FaqSection,
   Hero,
   Projects,
   Services,
@@ -12,8 +13,6 @@ const title = "SOLVIX FORGE SOLUTIONS | Forging Innovation. Building the Future.
 const description =
   "Empowering businesses with innovative solutions, modern technology, and reliable expertise.";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -21,8 +20,10 @@ export const Route = createFileRoute("/")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:image", content: "/favicon.png" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/favicon.png" },
     ],
   }),
   component: Index,
@@ -36,6 +37,7 @@ function Index() {
       <Services />
       <WhyChoose />
       <Projects />
+      <FaqSection />
       <Contact />
     </>
   );
