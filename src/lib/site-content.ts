@@ -43,6 +43,8 @@ export const contact = {
   email: "aam240186@gmail.com",
   phone: "+91 95671 59349",
   whatsapp: "919567159349",
+  // Replace with your exact Cal.com booking link (e.g. "https://cal.com/your-username/30min")
+  calUrl: "https://cal.com/",
   address: "Randamkutti, Kollam, Kerala, India",
   isPlaceholder: false,
 };

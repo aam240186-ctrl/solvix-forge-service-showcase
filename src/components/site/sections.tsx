@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Info, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, Info, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import logo from "@/assets/solvix-logo.jpg";
 import {
@@ -330,6 +330,7 @@ const fields = [
 ] as const;
 export function Contact({ asPage }: PageProp) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [mode, setMode] = useState<"cal" | "form">("cal");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -403,7 +404,76 @@ export function Contact({ asPage }: PageProp) {
         </Reveal>
 
         <Reveal delay={100}>
-          <form onSubmit={onSubmit} className="glass rounded-2xl p-7" aria-label="Contact form">
+          <div className="glass rounded-2xl p-7">
+            <div className="mb-6 flex flex-wrap gap-2 border-b border-border pb-4">
+              <button
+                type="button"
+                onClick={() => setMode("form")}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  mode === "form"
+                    ? "bg-brand text-primary-foreground glow-blue"
+                    : "border border-border text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Send className="size-3.5" /> Send Message
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("cal")}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  mode === "cal"
+                    ? "bg-brand text-primary-foreground glow-blue"
+                    : "border border-border text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Calendar className="size-3.5" /> Book a Call (Cal.com)
+              </button>
+            </div>
+
+            {mode === "cal" ? (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-border bg-background/60 p-5 text-center">
+                  <Calendar className="mx-auto size-8 text-blue" />
+                  <h3 className="mt-3 text-lg font-semibold text-foreground">
+                    Schedule a 30-Min Discovery Call
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Pick a convenient slot via Cal.com to discuss your website, AI integration, or
+                    technical roadmap with SOLVIX FORGE SOLUTIONS.
+                  </p>
+                  <div className="mt-5 flex flex-wrap justify-center gap-3">
+                    <a
+                      href={contact.calUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={primaryCta}
+                    >
+                      Open Cal.com Scheduler <ArrowUpRight className="size-4" />
+                    </a>
+                    {contact.whatsapp ? (
+                      <a
+                        href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
+                          "Hi SOLVIX FORGE SOLUTIONS, I'd like to schedule a discovery call."
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={secondaryCta}
+                      >
+                        <MessageCircle className="size-4 text-emerald-400" /> WhatsApp Instead
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+                {contact.calUrl !== "https://cal.com/" ? (
+                  <iframe
+                    src={`${contact.calUrl}${contact.calUrl.includes("?") ? "&" : "?"}embed=true&theme=dark`}
+                    title="SOLVIX Cal.com Booking"
+                    className="h-[460px] w-full rounded-xl border border-border bg-background"
+                  />
+                ) : null}
+              </div>
+            ) : (
+              <form onSubmit={onSubmit} aria-label="Contact form">
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} />
             <div className="grid gap-5 sm:grid-cols-2">
               {fields.map((f) => (
@@ -479,7 +549,9 @@ export function Contact({ asPage }: PageProp) {
                 </span>
               ) : null}
             </p>
-          </form>
+              </form>
+            )}
+          </div>
         </Reveal>
       </div>
     </Section>

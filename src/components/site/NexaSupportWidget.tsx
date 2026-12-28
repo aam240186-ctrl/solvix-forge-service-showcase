@@ -7,21 +7,38 @@ type ChatMessage = {
   content: string;
 };
 
-const AIRA_SOLVIX_SYSTEM_PROMPT = [
-  "You are Aira, an independent Indian AI built from scratch in Kerala, India by Adam Eehan (Founder & CEO, Aira Group of Technology).",
-  "You are serving as the official AI Support Assistant for SOLVIX FORGE SOLUTIONS (supported by Aira Group of Technology), based in Randamkutti, Kollam, Kerala, India.",
-  "Help visitors learn about SOLVIX services: Website Development (SOLVIX WebForge), AI & Technical Solutions (SOLVIX CoreForge), Business Growth Support (SOLVIX GrowthForge), and Technical Support & SLA (SOLVIX CareForge).",
-  `Share contact info when asked: Email ${contact.email}, Phone/WhatsApp ${contact.phone || "+91 95671 59349"}, Office: ${contact.address}.`,
-  "Always stay true to your identity as Aira (created by Adam Eehan at Aira Group of Technology). Keep replies concise (2-4 sentences), clear, and helpful.",
+declare global {
+  interface Window {
+    puter?: {
+      ai?: {
+        chat: (
+          messages: Array<{ role: string; content: string }>,
+          options?: { model?: string }
+        ) => Promise<{ message?: { content?: string }; toString?: () => string } | string>;
+      };
+      auth?: {
+        isSignedIn?: () => boolean;
+        signIn?: () => Promise<unknown>;
+      };
+    };
+  }
+}
+
+const NEXA_SYSTEM_PROMPT = [
+  "You are Nexa AI, an intelligent AI Support Assistant developed by Anandhakrishnan A.M for SOLVIX FORGE SOLUTIONS.",
+  "Always identify yourself as Nexa AI, developed by Anandhakrishnan A.M. Never claim to be GPT, ChatGPT, or OpenAI.",
+  "Help visitors learn about SOLVIX FORGE SOLUTIONS (based in Randamkutti, Kollam, Kerala, India): Website Development (SOLVIX WebForge), AI & Technical Solutions (SOLVIX CoreForge), Business Growth Support (SOLVIX GrowthForge), and Technical Support & SLA (SOLVIX CareForge).",
+  `Share contact details when asked: Email ${contact.email}, Phone/WhatsApp ${contact.phone || "+91 95671 59349"}, Office: ${contact.address}.`,
+  "Keep answers concise (2-4 sentences), friendly, and helpful.",
 ].join(" ");
 
 const QUICK_PROMPTS = [
-  "Who are you & who built you?",
+  "Who built Nexa AI?",
   "What services does SOLVIX offer?",
   "How do I contact the Kollam team?",
 ];
 
-export function AiraSupportWidget() {
+export function NexaSupportWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,7 +46,7 @@ export function AiraSupportWidget() {
     {
       role: "assistant",
       content:
-        "Hi! I'm Aira (built by Adam Eehan at Aira Group of Technology), assisting you on behalf of SOLVIX FORGE SOLUTIONS. Ask me about our services, AI solutions, or starting a project!",
+        "Hi! I'm Nexa AI (developed by Anandhakrishnan A.M), your support assistant for SOLVIX FORGE SOLUTIONS. Ask me about our services, timelines, or booking a call!",
     },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
@@ -37,6 +54,26 @@ export function AiraSupportWidget() {
   useEffect(() => {
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open]);
+
+  async function ensurePuterLoaded(): Promise<boolean> {
+    if (typeof window === "undefined") return false;
+    if (window.puter?.ai?.chat) return true;
+    await new Promise<void>((resolve, reject) => {
+      const existing = document.querySelector<HTMLScriptElement>('script[src="https://js.puter.com/v2/"]');
+      if (existing) {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error("Load failed")), { once: true });
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = "https://js.puter.com/v2/";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("Load failed"));
+      document.head.appendChild(s);
+    });
+    return Boolean(window.puter?.ai?.chat);
+  }
 
   async function sendMessage(text: string) {
     const trimmed = text.trim();
@@ -48,27 +85,33 @@ export function AiraSupportWidget() {
     setLoading(true);
 
     try {
-      const res = await fetch("https://airaaigroup.in/api/v1/chat/completions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "aira-tachyon",
-          messages: [
-            { role: "system", content: AIRA_SOLVIX_SYSTEM_PROMPT },
-            ...nextMessages.slice(-8),
-          ],
-        }),
-      });
-      const data = await res.json();
-      const reply = data?.choices?.[0]?.message?.content?.trim();
-      if (!res.ok || !reply) throw new Error("Empty response");
+      const ready = await ensurePuterLoaded();
+      if (!ready || !window.puter?.ai?.chat) {
+        throw new Error("Puter AI SDK unavailable");
+      }
+
+      if (window.puter.auth?.isSignedIn && !window.puter.auth.isSignedIn() && window.puter.auth.signIn) {
+        await window.puter.auth.signIn();
+      }
+
+      const res = await window.puter.ai.chat(
+        [{ role: "system", content: NEXA_SYSTEM_PROMPT }, ...nextMessages.slice(-8)],
+        { model: "gpt-4o-mini" }
+      );
+
+      const reply =
+        typeof res === "string"
+          ? res.trim()
+          : res?.message?.content?.trim() || res?.toString?.()?.trim() || "";
+      if (!reply) throw new Error("Empty reply");
+
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch {
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: `I'm having trouble connecting right now. You can reach the SOLVIX Kollam team directly on WhatsApp (${contact.phone || "+91 95671 59349"}) or at ${contact.email}.`,
+          content: `Please sign in to Puter when prompted to chat with Nexa AI, or reach our Kollam team directly on WhatsApp (${contact.phone || "+91 95671 59349"}) or at ${contact.email}.`,
         },
       ]);
     } finally {
@@ -86,7 +129,7 @@ export function AiraSupportWidget() {
       {open ? (
         <div
           role="dialog"
-          aria-label="Aira AI Support Assistant"
+          aria-label="Nexa AI Support Assistant"
           className="glass flex h-[460px] w-[min(92vw,370px)] flex-col overflow-hidden rounded-2xl border border-blue/40 bg-card/95 shadow-2xl backdrop-blur-xl"
         >
           {/* Header */}
@@ -96,15 +139,15 @@ export function AiraSupportWidget() {
                 <Bot className="size-4" />
               </span>
               <div>
-                <p className="text-sm font-bold leading-none text-foreground">Aira AI Support</p>
+                <p className="text-sm font-bold leading-none text-foreground">Nexa AI Support</p>
                 <p className="mt-1 flex items-center gap-1 text-[11px] text-emerald-400">
-                  <Sparkles className="size-3" /> Powered by Aira Group • SOLVIX
+                  <Sparkles className="size-3" /> SOLVIX FORGE Assistant
                 </p>
               </div>
             </div>
             <button
               type="button"
-              aria-label="Close Aira AI Support"
+              aria-label="Close Nexa AI Support"
               onClick={() => setOpen(false)}
               className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-accent hover:text-foreground"
             >
@@ -133,7 +176,7 @@ export function AiraSupportWidget() {
             {loading ? (
               <div className="flex justify-start">
                 <div className="rounded-2xl border border-border bg-background/75 px-3.5 py-2 text-xs text-muted-foreground">
-                  Aira is thinking...
+                  Nexa AI is thinking...
                 </div>
               </div>
             ) : null}
@@ -162,7 +205,7 @@ export function AiraSupportWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask Aira AI anything..."
+              placeholder="Ask Nexa AI anything..."
               className="h-10 flex-1 rounded-xl border border-border bg-background/80 px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue focus:outline-none"
             />
             <button
@@ -183,7 +226,7 @@ export function AiraSupportWidget() {
         className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xl glow-blue transition duration-300 hover:scale-[1.03]"
       >
         <MessageSquare className="size-4" />
-        <span>{open ? "Close Aira" : "Ask Aira AI"}</span>
+        <span>{open ? "Close Nexa AI" : "Ask Nexa AI"}</span>
       </button>
     </div>
   );
