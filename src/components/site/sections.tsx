@@ -224,9 +224,9 @@ export function Projects({ asPage }: PageProp) {
   return (
     <Section id="projects">
       <SectionHeading
-        eyebrow="Our Projects"
-        title="Our Work"
-        lead="A showcase for completed work and case studies."
+                eyebrow="Solutions"
+                title="What We Can Do"
+                lead="Services we offer to help your business."
         asPage={asPage ?? false}
       />
       <div className="grid gap-6 md:grid-cols-3">
