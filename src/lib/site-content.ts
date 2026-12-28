@@ -179,12 +179,13 @@ export const projects: {
     tags: ["React", "TypeScript", "Tailwind"],
   },
   {
-    title: "Cloud Ops & Support Desk",
-    category: "Systems & Support",
+    title: "Solvix NetPulse — Network Suite",
+    category: "Networking & Security",
     description:
-      "End-to-end deployment pipelines, uptime monitoring, and continuous technical care for growing regional businesses.",
+      "Full-stack DNS resolver, TLS/SSL inspector, HTTP security header auditor, TCP port prober, and CIDR subnet calculator.",
     image: "/project 3.jpg",
-    tags: ["Edge Hosting", "CI/CD", "24/7 Care"],
+    tags: ["Next.js 15", "Node TLS/DNS", "TypeScript"],
+    liveUrl: "https://github.com/aam240186-ctrl/Solvix-net-pulse-",
   },
 ];
 
