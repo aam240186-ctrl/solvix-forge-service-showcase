@@ -162,13 +162,13 @@ export const projects: {
     title: "Sample Project Two",
     category: "Category",
     description: "Replace with a short description of a real project and its outcome.",
-    image: projectGrid.url,
+    image: "/project2.jpg",
   },
   {
     title: "Sample Project Three",
     category: "Category",
     description: "Replace with a short description of a real project and its outcome.",
-    image: projectStructure.url,
+    image: "/project3.jpg",
   },
 ];
 
