@@ -151,24 +151,23 @@ export const projects: {
   description: string;
   image: string;
 }[] = [
-  {
-       title: "Project Name",
+    {
+    title: "Website Design",
     category: "Web Design",
-    description: "A short description of the project and its result.",
-        image: "/project1.jpg.jpg",
-    
+    description: "Clean, mobile-friendly websites that present your business clearly.",
+    image: "/project1.jpg.jpg",
   },
   {
-    title: "Sample Project Two",
-    category: "Category",
-    description: "Replace with a short description of a real project and its outcome.",
+    title: "Business Growth Support",
+    category: "Business",
+    description: "Practical technology support to help your business grow.",
     image: "/Project 2.jpg",
   },
   {
-    title: "Sample Project Three",
-    category: "Category",
-    description: "Replace with a short description of a real project and its outcome.",
-  image: "/project 3.jpg",
+    title: "Technical Support",
+    category: "Support",
+    description: "Ongoing help to keep your systems running smoothly.",
+    image: "/project 3.jpg",
   },
 ];
 
