@@ -41,7 +41,7 @@ export const company = {
 /** Placeholders: replace with the real details, then set isPlaceholder to false to enable the form. */
 export const contact = {
     email: "aam240186@gmail.com",
-  phone: "+91 95671 59349",
+    phone: "",
   address: "Randamkutti, Kollam, Kerala, India",
   isPlaceholder: false,};
 export const socials: { label: string; href: string; icon: LucideIcon }[] = [
