@@ -152,10 +152,11 @@ export const projects: {
   image: string;
 }[] = [
   {
-    title: "Sample Project One",
-    category: "Category",
-    description: "Replace with a short description of a real project and its outcome.",
-    image: projectForge.url,
+       title: "Project Name",
+    category: "Web Design",
+    description: "A short description of the project and its result.",
+    image: "/project1.jpg", 
+    
   },
   {
     title: "Sample Project Two",
