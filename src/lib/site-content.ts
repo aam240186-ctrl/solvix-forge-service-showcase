@@ -40,10 +40,12 @@ export const company = {
 
 /** Placeholders: replace with the real details, then set isPlaceholder to false to enable the form. */
 export const contact = {
-    email: "aam240186@gmail.com",
-    phone: "",
+  email: "aam240186@gmail.com",
+  phone: "+91 95671 59349",
+  whatsapp: "919567159349",
   address: "Randamkutti, Kollam, Kerala, India",
-  isPlaceholder: false,};
+  isPlaceholder: false,
+};
 export const socials: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "LinkedIn", href: "#", icon: Linkedin },
   { label: "Instagram", href: "#", icon: Instagram },
@@ -87,27 +89,31 @@ export const about = {
   ] satisfies { icon: LucideIcon; title: string; text: string }[],
 };
 
-/** Example service categories: replace with the company's actual services. */
+/** Core service categories offered by SOLVIX FORGE SOLUTIONS. */
 export const services: { icon: LucideIcon; title: string; description: string }[] = [
   {
     icon: Compass,
     title: "Website Development",
-    description: "Professional websites that present your business clearly online.",
+    description:
+      "Fast, mobile-first business websites, landing pages, and custom web apps engineered for conversion.",
   },
   {
     icon: Cog,
-    title: "Technical Solutions",
-    description: "Solutions built around the technical needs of your business.",
+    title: "AI & Technical Solutions",
+    description:
+      "Custom AI assistants, workflow automation, and tailored full-stack software built around your operations.",
   },
   {
     icon: TrendingUp,
     title: "Business Growth Support",
-    description: "Practical technology support to help your business grow.",
+    description:
+      "SEO foundations, analytics tracking, and practical digital systems that scale customer acquisition.",
   },
   {
     icon: LifeBuoy,
-    title: "Technical Support",
-    description: "Ongoing help to keep your systems running smoothly.",
+    title: "Technical Support & SLA",
+    description:
+      "Dedicated post-launch monitoring, performance tuning, security updates, and ongoing maintenance.",
   },
 ];
 
@@ -144,30 +150,62 @@ export const reasons: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ];
 
-/** Sample projects: replace with real projects, images and case studies. */
+/** Featured startup projects and live case studies. */
 export const projects: {
   title: string;
   category: string;
   description: string;
   image: string;
+  tags: string[];
+  liveUrl?: string;
 }[] = [
-    {
-    title: "Website Design",
-    category: "Web Design",
-    description: "Clean, mobile-friendly websites that present your business clearly.",
+  {
+    title: "Nexa AI — Bilingual Assistant",
+    category: "AI & Machine Learning",
+    description:
+      "Custom fine-tuned 360M bilingual AI model fluent in Malayalam, Manglish, and English with live cloud inference.",
     image: "/project1.jpg.jpg",
+    tags: ["PyTorch", "SmolLM2", "Gradio"],
+    liveUrl: "https://adameehan-nexa-ai.hf.space/",
   },
   {
-    title: "Business Growth Support",
-    category: "Business",
-    description: "Practical technology support to help your business grow.",
+    title: "Solvix Commerce & Booking",
+    category: "Web Platform",
+    description:
+      "High-converting storefront and appointment booking architecture with responsive UI and instant client inquiry flows.",
     image: "/Project 2.jpg",
+    tags: ["React", "TypeScript", "Tailwind"],
   },
   {
-    title: "Technical Support",
-    category: "Support",
-    description: "Ongoing help to keep your systems running smoothly.",
+    title: "Cloud Ops & Support Desk",
+    category: "Systems & Support",
+    description:
+      "End-to-end deployment pipelines, uptime monitoring, and continuous technical care for growing regional businesses.",
     image: "/project 3.jpg",
+    tags: ["Edge Hosting", "CI/CD", "24/7 Care"],
+  },
+];
+
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "How fast can SOLVIX FORGE SOLUTIONS launch my website?",
+    answer:
+      "Most business showcase websites launch within 5 to 10 business days after finalizing your requirements and brand assets.",
+  },
+  {
+    question: "Do you build custom AI chatbots and automation tools?",
+    answer:
+      "Yes! From bilingual customer support assistants like Nexa AI to automated WhatsApp/email inquiry workflows, we integrate practical AI tailored to your business.",
+  },
+  {
+    question: "What ongoing support do you provide after launch?",
+    answer:
+      "Through SOLVIX CareForge, we handle uptime monitoring, content updates, performance optimization, and troubleshooting so your team can focus on growth.",
+  },
+  {
+    question: "Where is SOLVIX FORGE SOLUTIONS located?",
+    answer:
+      "We are based in Kollam, Kerala, India, and work remotely with businesses across India and globally.",
   },
 ];
 
