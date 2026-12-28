@@ -155,7 +155,7 @@ export const projects: {
        title: "Project Name",
     category: "Web Design",
     description: "A short description of the project and its result.",
-    image: "/project1.jpg", 
+        image: "/project1.jpg.jpg",
     
   },
   {
